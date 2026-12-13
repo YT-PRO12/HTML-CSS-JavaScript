@@ -4,6 +4,9 @@ export class TTLCache {
   }
 
   set(key, value, ttlMs) {
+    if (typeof ttlMs !== "number" || !Number.isFinite(ttlMs) || ttlMs < 0) {
+      throw new RangeError("TTL must be a finite, non-negative number of milliseconds");
+    }
     this.store.set(key, {
       value,
       expiresAt: Date.now() + ttlMs
